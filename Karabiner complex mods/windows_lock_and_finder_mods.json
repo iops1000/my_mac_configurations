@@ -1,0 +1,68 @@
+{
+  "title": "Custom Windows-style and Finder Modifications",
+  "rules": [
+    {
+      "description": "Option+L to Lock Screen (Windows-style)",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "l",
+            "modifiers": {
+              "mandatory": ["option"],
+              "optional": ["any"]
+            }
+          },
+          "to": [
+            {
+              "shell_command": "osascript -e 'tell application \"System Events\" to key code 12 using {control down, command down}'"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "description": "Finder: Swap Enter/Shift+Enter behavior (including numeric keypad)",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": { "key_code": "return_or_enter" },
+          "to": [{ "key_code": "o", "modifiers": ["command"] }],
+          "conditions": [
+            { "type": "frontmost_application_if", "bundle_identifiers": ["^com.apple.finder$"] }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": { "key_code": "keypad_enter" },
+          "to": [{ "key_code": "o", "modifiers": ["command"] }],
+          "conditions": [
+            { "type": "frontmost_application_if", "bundle_identifiers": ["^com.apple.finder$"] }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "return_or_enter",
+            "modifiers": { "mandatory": ["shift"] }
+          },
+          "to": [{ "key_code": "return_or_enter" }],
+          "conditions": [
+            { "type": "frontmost_application_if", "bundle_identifiers": ["^com.apple.finder$"] }
+          ]
+        },
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "keypad_enter",
+            "modifiers": { "mandatory": ["shift"] }
+          },
+          "to": [{ "key_code": "return_or_enter" }],
+          "conditions": [
+            { "type": "frontmost_application_if", "bundle_identifiers": ["^com.apple.finder$"] }
+          ]
+        }
+      ]
+    }
+  ]
+}

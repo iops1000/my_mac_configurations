@@ -1,0 +1,21 @@
+{
+  "title": "Make F4 a standard function key",
+  "rules": [
+    {
+      "description": "Remap F4 to itself to override Launchpad",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "f4"
+          },
+          "to": [
+            {
+              "key_code": "f4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

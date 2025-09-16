@@ -1,0 +1,28 @@
+{
+  "title": "Cmd+Q closes all Finder windows",
+  "rules": [
+    {
+      "description": "Cmd+Q in Finder closes all windows without quitting",
+      "manipulators": [
+        {
+          "type": "basic",
+          "from": {
+            "key_code": "q",
+            "modifiers": { "mandatory": ["command"] }
+          },
+          "to": [
+            {
+              "shell_command": "osascript -e 'tell application \"Finder\" to close every window'"
+            }
+          ],
+          "conditions": [
+            {
+              "type": "frontmost_application_if",
+              "bundle_identifiers": ["^com.apple.finder$"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
